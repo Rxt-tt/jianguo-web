@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>疆果智创 · 平台首页 | AI 电商三语内容创作平台</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="container top-nav__inner">
+      <a class="brand" href="./index.html" aria-label="疆果智创首页">
+        <span class="brand__mark" aria-hidden="true">
+          <img class="brand__logo-img" src="./assets/logo.svg" width="38" height="38" alt="" />
+        </span>
+        <span class="brand__text">
+          <strong data-i18n="brand.name">疆果智创</strong>
+          <small data-i18n="brand.sub">AI 三语电商内容引擎</small>
+        </span>
+      </a>
+
+      <nav class="top-nav__links" aria-label="主导航">
+        <a href="./index.html" class="is-current" data-i18n="nav.home">平台首页</a>
+        <a href="./poster.html" data-i18n="nav.poster">AI 海报工坊</a>
+        <a href="./video.html" data-i18n="nav.video">三语视频工坊</a>
+        <a href="./pricing.html" data-i18n="nav.pricing">会员与积分</a>
+      </nav>
+
+      <div class="top-nav__actions">
+        <button class="credit-pill" id="openLedgerBtn" type="button">
+          <span class="credit-pill__dot" aria-hidden="true"></span>
+          <span id="navCreditText">未登录 · 赠 20 积分</span>
+        </button>
+        <button class="btn btn--primary btn--sm" id="navLoginBtn" type="button">登录领 20 积分</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="oasis-badge">
+            <span class="oasis-badge__dot" aria-hidden="true"></span>
+            <span data-i18n="home.badge">新疆农特产 AI 电商内容平台 · 汉 / 维 / 哈三语</span>
+          </div>
+
+          <h1 class="hero__title" data-i18n-html="home.title">
+            让每一件新疆好物，<br />
+            拥有<em>合规三语</em>的商业表达。
+          </h1>
+
+          <p class="hero__lead" data-i18n-html="home.lead"></p>
+
+          <div class="hero__cta-row">
+            <a class="btn btn--primary btn--lg" href="./poster.html" data-i18n="home.ctaPoster">进入 AI 海报工坊 →</a>
+            <a class="btn btn--outline btn--lg" href="./video.html" data-i18n="home.ctaVideo">进入三语视频工坊</a>
+          </div>
+
+          <div class="hero__pillars">
+            <div class="pillar">
+              <strong data-i18n="home.p1Title"></strong>
+              <span data-i18n="home.p1Desc"></span>
+            </div>
+            <div class="pillar">
+              <strong data-i18n="home.p2Title"></strong>
+              <span data-i18n="home.p2Desc"></span>
+            </div>
+            <div class="pillar">
+              <strong data-i18n="home.p3Title"></strong>
+              <span data-i18n="home.p3Desc"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__showcase">
+          <div class="showcase-card">
+            <div class="showcase-card__toolbar">
+              <span class="showcase-card__label" data-i18n="home.showcaseLabel"></span>
+              <div class="lang-switch lang-switch--compact" role="tablist">
+                <button class="lang-switch__btn is-active" type="button" data-hero-lang="zh">汉语</button>
+                <button class="lang-switch__btn" type="button" data-hero-lang="ug">ئۇيغۇرچە</button>
+                <button class="lang-switch__btn" type="button" data-hero-lang="kk">قازاقشا</button>
+              </div>
+            </div>
+
+            <div class="poster-canvas">
+              <img src="./assets/poster-dates.jpg" alt="新疆和田骏枣与纸皮核桃无字棚拍底图" class="poster-canvas__img" />
+              <div class="poster-canvas__overlay" id="heroPosterOverlay" dir="ltr">
+                <span class="poster-tag" id="heroPosterTag">新疆核心产区直发</span>
+                <h2 class="poster-headline" id="heroPosterTitle">和田骏枣 · 日照凝甜</h2>
+                <p class="poster-sub" id="heroPosterSub">皮薄肉厚，自然树上风干 · 产地鲜采直发</p>
+              </div>
+              <div class="poster-canvas__footer">
+                <span class="ai-disclosure-chip" data-i18n="home.disclosure"></span>
+                <span class="compliance-pass-chip" data-i18n="home.passChip"></span>
+              </div>
+            </div>
+
+            <div class="showcase-card__meta" data-i18n="home.showcaseMeta"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Two Dedicated Workspace Portals -->
+    <section class="section section--soft">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="home.enginesEyebrow"></span>
+            <h2 class="section-title" data-i18n="home.enginesTitle"></h2>
+          </div>
+          <a class="text-action" href="./pricing.html" data-i18n="home.viewPricingLink"></a>
+        </div>
+
+        <div class="portal-grid">
+          <a class="portal-card" href="./poster.html">
+            <div class="portal-card__media">
+              <img src="./assets/poster-dates.jpg" alt="AI 商品海报工坊" />
+              <span class="portal-card__tag" data-i18n="home.portal1Tag"></span>
+            </div>
+            <div class="portal-card__body">
+              <h3 data-i18n="home.portal1Title"></h3>
+              <p data-i18n="home.portal1Desc"></p>
+              <ul class="portal-feature-list">
+                <li data-i18n="home.portal1F1"></li>
+                <li data-i18n="home.portal1F2"></li>
+                <li data-i18n="home.portal1F3"></li>
+              </ul>
+              <div class="portal-card__foot">
+                <span class="portal-cost" data-i18n="home.portal1Cost"></span>
+                <span class="btn btn--primary btn--sm" data-i18n="home.portal1Btn"></span>
+              </div>
+            </div>
+          </a>
+
+          <a class="portal-card portal-card--cinema" href="./video.html">
+            <div class="portal-card__media">
+              <img src="./assets/video-oasis.jpg" alt="AI 三语宣传视频工坊" />
+              <span class="portal-card__tag" data-i18n="home.portal2Tag"></span>
+            </div>
+            <div class="portal-card__body">
+              <h3 data-i18n="home.portal2Title"></h3>
+              <p data-i18n="home.portal2Desc"></p>
+              <ul class="portal-feature-list">
+                <li data-i18n="home.portal2F1"></li>
+                <li data-i18n="home.portal2F2"></li>
+                <li data-i18n="home.portal2F3"></li>
+              </ul>
+              <div class="portal-card__foot">
+                <span class="portal-cost" data-i18n="home.portal2Cost"></span>
+                <span class="btn btn--gold btn--sm" data-i18n="home.portal2Btn"></span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Platform Architecture & Backend Moderation -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow" data-i18n="home.archEyebrow"></span>
+            <h2 class="section-title" data-i18n="home.archTitle"></h2>
+          </div>
+        </div>
+
+        <div class="workflow-steps" style="margin-bottom: 32px;">
+          <div class="wf-step">
+            <span class="wf-step__num">01</span>
+            <h3 data-i18n="home.wf1Title"></h3>
+            <p data-i18n="home.wf1Desc"></p>
+          </div>
+          <div class="wf-step">
+            <span class="wf-step__num">02</span>
+            <h3 data-i18n="home.wf2Title"></h3>
+            <p data-i18n="home.wf2Desc"></p>
+          </div>
+          <div class="wf-step">
+            <span class="wf-step__num">03</span>
+            <h3 data-i18n="home.wf3Title"></h3>
+            <p data-i18n="home.wf3Desc"></p>
+          </div>
+          <div class="wf-step">
+            <span class="wf-step__num">04</span>
+            <h3 data-i18n="home.wf4Title"></h3>
+            <p data-i18n="home.wf4Desc"></p>
+          </div>
+        </div>
+
+        <div class="compliance-pillars">
+          <article class="pillar-card">
+            <span class="pillar-card__badge" data-i18n="home.c1Badge"></span>
+            <h3 data-i18n="home.c1Title"></h3>
+            <p data-i18n="home.c1Desc"></p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-card__badge pillar-card__badge--oasis" data-i18n="home.c2Badge"></span>
+            <h3 data-i18n="home.c2Title"></h3>
+            <p data-i18n="home.c2Desc"></p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-card__badge pillar-card__badge--gold" data-i18n="home.c3Badge"></span>
+            <h3 data-i18n="home.c3Title"></h3>
+            <p data-i18n="home.c3Desc"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Commercial Summary Banner -->
+    <section class="section section--soft">
+      <div class="container">
+        <div class="oasis-banner">
+          <div>
+            <span class="tier-tag tier-tag--gold" data-i18n="home.bannerTag"></span>
+            <h2 data-i18n="home.bannerTitle"></h2>
+            <p data-i18n="home.bannerDesc"></p>
+          </div>
+          <div class="oasis-banner__actions">
+            <button class="btn btn--gold btn--lg" id="homeClaimBtn" type="button" data-i18n="home.bannerClaim"></button>
+            <a class="btn btn--cinema-outline btn--lg" href="./pricing.html" data-i18n="home.bannerPricing"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong class="site-footer__brand" data-i18n="home.footerBrand"></strong>
+        <p class="site-footer__desc" data-i18n="home.footerDesc"></p>
+      </div>
+      <div class="site-footer__meta">
+        <span>Claude 70% + Starbucks 20% + Runway 10%</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./i18n.js"></script>
+  <script src="./shared.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const overlay = document.getElementById("heroPosterOverlay");
+      const tag = document.getElementById("heroPosterTag");
+      const title = document.getElementById("heroPosterTitle");
+      const sub = document.getElementById("heroPosterSub");
+
+      function updateHeroPoster(lang) {
+        document.querySelectorAll("[data-hero-lang]").forEach((b) =>
+          b.classList.toggle("is-active", b.dataset.heroLang === lang)
+        );
+        const data = window.JG.PRESET_PRODUCTS.dates.copy[lang] || window.JG.PRESET_PRODUCTS.dates.copy.zh;
+        overlay.setAttribute("dir", lang === "zh" ? "ltr" : "rtl");
+        tag.textContent = data.tag;
+        title.textContent = data.title;
+        sub.textContent = data.sub;
+      }
+
+      document.querySelectorAll("[data-hero-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => updateHeroPoster(btn.dataset.heroLang));
+      });
+
+      document.addEventListener("jg:langchange", (e) => updateHeroPoster(e.detail.lang));
+      updateHeroPoster(window.JG.account.uiLang || "zh");
+
+      document.getElementById("homeClaimBtn").addEventListener("click", () => {
+        if (!window.JG.account.loggedIn) window.JG.openModal("loginModal");
+        else window.location.href = "./poster.html";
+      });
+    });
+  </script>
+</body>
+</html>

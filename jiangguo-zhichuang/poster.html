@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 商品海报工坊 · 疆果智创</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Shared Top Navigation (with Far-Right Downward Language Dropdown) -->
+  <header class="top-nav">
+    <div class="container top-nav__inner">
+      <a class="brand" href="./index.html" aria-label="返回疆果智创首页">
+        <span class="brand__mark" aria-hidden="true">
+          <img class="brand__logo-img" src="./assets/logo.svg" width="38" height="38" alt="" />
+        </span>
+        <span class="brand__text">
+          <strong data-i18n="brand.name">疆果智创</strong>
+          <small data-i18n="brand.sub">AI 三语电商内容引擎</small>
+        </span>
+      </a>
+
+      <nav class="top-nav__links" aria-label="主导航">
+        <a href="./index.html" data-i18n="nav.home">平台首页</a>
+        <a href="./poster.html" class="is-current" data-i18n="nav.poster">AI 海报工坊</a>
+        <a href="./video.html" data-i18n="nav.video">三语视频工坊</a>
+        <a href="./pricing.html" data-i18n="nav.pricing">会员与积分</a>
+      </nav>
+
+      <div class="top-nav__actions">
+        <button class="credit-pill" id="openLedgerBtn" type="button">
+          <span class="credit-pill__dot" aria-hidden="true"></span>
+          <span id="navCreditText">未登录 · 赠 20 积分</span>
+        </button>
+        <button class="btn btn--primary btn--sm" id="navLoginBtn" type="button">登录领 20 积分</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Spacious 3-Stage Poster Creation Flow (Pure Clean UI Design & Layout) -->
+  <main class="workspace-page">
+    <div class="container">
+      <div class="poster-flow">
+        <!-- Page Title & Clean Step Indicator -->
+        <div class="flow-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="p2.eyebrow">AI 商品海报工坊</span>
+            <h1 class="section-title" data-i18n="p2.title">上传商品图、审阅文案、挑选模板，三步轻松出海报</h1>
+            <p class="section-subtitle" data-i18n="p2.sub">舒展清晰的三步创作流程：商品上传与描述 → 大模型生成三语文案 → 挑选精选成品模板一键套用。</p>
+          </div>
+
+          <div class="flow-stepper" aria-label="三步流程">
+            <span class="flow-stepper__item"><span class="flow-stepper__dot">1</span><span data-i18n="p2.step1Chip">上传与描述</span></span>
+            <span class="flow-stepper__sep">/</span>
+            <span class="flow-stepper__item"><span class="flow-stepper__dot">2</span><span data-i18n="p2.step2Chip">AI 文案</span></span>
+            <span class="flow-stepper__sep">/</span>
+            <span class="flow-stepper__item"><span class="flow-stepper__dot">3</span><span data-i18n="p2.step3Chip">选海报模板</span></span>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STAGE 1: 商家上传商品图片窗口 + 商家描述窗口
+             ================================================================ -->
+        <section class="flow-stage" aria-labelledby="stage1Heading">
+          <div class="flow-stage__head">
+            <div class="flow-stage__title-wrap">
+              <span class="flow-stage__num">01</span>
+              <div>
+                <h2 id="stage1Heading" data-i18n="p2.s1Title">上传商品图片与填写描述</h2>
+                <p data-i18n="p2.s1Sub">上传商品实拍原图并简要描述核心卖点，留空也可由视觉大模型自动识图</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage1-grid">
+            <!-- Left: Merchant Product Image Upload Window -->
+            <div class="upload-window" id="uploadWindow" role="button" tabindex="0" aria-label="上传商品实拍图">
+              <input type="file" id="merchantImgInput" accept="image/jpeg,image/png,image/webp" hidden />
+              <img class="upload-window__preview-img" id="uploadPreviewImg" hidden alt="已上传商品实拍图预览" />
+              <span class="upload-window__replace-badge" id="replaceImgBadge" hidden data-i18n="p2.replaceImg">更换商品图</span>
+
+              <div class="upload-window__icon" id="uploadIcon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 16V8M12 8L8.5 11.5M12 8L15.5 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </div>
+              <strong id="uploadTitleText" data-i18n="p2.uploadTitle">点击或拖拽上传商品实拍图</strong>
+              <span id="uploadSubText" data-i18n="p2.uploadSub">支持 JPG / PNG / WebP · 建议主体完整、光线自然清晰</span>
+            </div>
+
+            <!-- Right: Merchant Description Window -->
+            <div class="desc-window">
+              <div>
+                <div class="field-label-row">
+                  <label class="field-label" for="merchantDescTextarea" data-i18n="p2.descLabel">商家商品描述（选填）</label>
+                  <span class="field-hint" data-i18n="p2.descHint">可写产地、口感、规格或送礼场景</span>
+                </div>
+                <textarea
+                  id="merchantDescTextarea"
+                  class="desc-window__textarea"
+                  data-i18n-placeholder="p2.descPlaceholder"
+                  placeholder="例如：新疆和田核心产区直发，自然树上风干大骏枣，皮薄肉厚核小，精致礼盒装适合中秋与年货送礼…"
+                ></textarea>
+              </div>
+
+              <div class="desc-window__footer">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="field-hint" data-i18n="p2.langLabel">输出语种：</span>
+                  <div class="lang-switch lang-switch--compact" role="tablist">
+                    <button class="lang-switch__btn is-active" type="button" data-copy-lang="zh">汉语</button>
+                    <button class="lang-switch__btn" type="button" data-copy-lang="ug">ئۇيغۇرچە</button>
+                    <button class="lang-switch__btn" type="button" data-copy-lang="kk">قازاقشا</button>
+                  </div>
+                </div>
+                <button class="btn btn--primary" id="uiGenCopyBtn" type="button" data-i18n="p2.genCopyBtn">AI 生成推荐文案</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STAGE 2: 大模型生成文案展示窗口
+             ================================================================ -->
+        <section class="flow-stage" aria-labelledby="stage2Heading">
+          <div class="flow-stage__head">
+            <div class="flow-stage__title-wrap">
+              <span class="flow-stage__num">02</span>
+              <div>
+                <h2 id="stage2Heading" data-i18n="p2.s2Title">大模型生成文案</h2>
+                <p data-i18n="p2.s2Sub">大模型已根据商品图与描述生成电商卖点文案，你可以直接阅读或微调</p>
+              </div>
+            </div>
+            <span class="copy-audit-pill" data-i18n="p2.auditPill">✓ 后台大模型自动合规审核</span>
+          </div>
+
+          <div class="copy-output-card">
+            <div class="copy-output-card__top">
+              <div class="copy-field-box" style="min-width: 220px;">
+                <label for="aiCopyTag" data-i18n="p2.copyTagLabel">顶部风土角标</label>
+                <input id="aiCopyTag" class="copy-body-input" type="text" value="新疆核心产区直发" />
+              </div>
+              <button class="text-action" id="uiRegenCopyBtn" type="button" data-i18n="p2.regenCopy">重新生成一组</button>
+            </div>
+
+            <div class="copy-output-grid">
+              <div class="copy-field-box">
+                <label for="aiCopyTitle" data-i18n="p2.copyTitleLabel">海报主标题</label>
+                <input id="aiCopyTitle" class="copy-headline-input" type="text" value="和田骏枣 · 日照凝甜" />
+              </div>
+              <div class="copy-field-box">
+                <label for="aiCopySub" data-i18n="p2.copySubLabel">副标题与核心卖点</label>
+                <input id="aiCopySub" class="copy-body-input" type="text" value="皮薄肉厚，自然树上风干 · 北纬 37° 阳光馈赠，产地鲜采直发" />
+              </div>
+            </div>
+
+            <div class="copy-meta-row">
+              <span data-i18n="p2.copyMetaHint">文案将通过「图文分离」方式叠加到所选模板的安全排版区，维/哈语自动启用 RTL 右对齐。</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STAGE 3: 精选海报模板画廊（多款预制高颜值视觉海报供商家直接挑选）
+             ================================================================ -->
+        <section class="flow-stage" aria-labelledby="stage3Heading">
+          <div class="flow-stage__head">
+            <div class="flow-stage__title-wrap">
+              <span class="flow-stage__num">03</span>
+              <div>
+                <h2 id="stage3Heading" data-i18n="p2.s3Title">精选海报模板（选填）</h2>
+                <p data-i18n="p2.s3Sub">点击喜欢的模板可生成同款构图；不选择模板时，大模型将根据商品自动生成最佳海报</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills (Clean Visual Gallery Style) -->
+          <div class="gallery-toolbar">
+            <div class="gallery-cats" role="tablist" aria-label="海报模板分类">
+              <button class="gallery-cat-btn is-active" type="button" data-cat="all" data-i18n="p2.catAll">精选全部</button>
+              <button class="gallery-cat-btn" type="button" data-cat="origin" data-i18n="p2.catOrigin">产区溯源</button>
+              <button class="gallery-cat-btn" type="button" data-cat="gift" data-i18n="p2.catGift">高端礼盒</button>
+              <button class="gallery-cat-btn" type="button" data-cat="fresh" data-i18n="p2.catFresh">清新种草</button>
+              <button class="gallery-cat-btn" type="button" data-cat="bigtype" data-i18n="p2.catBig">极简 / 大字报</button>
+            </div>
+          </div>
+
+          <!-- 6 Pre-designed Visual Poster Templates Grid -->
+          <div class="template-gallery" id="templateGallery">
+            <!-- Template 1: 丝路暖阳 · 干果经典 (Not pre-selected by default) -->
+            <article class="tpl-poster-card" data-tpl-cat="origin" data-tpl-name="丝路暖阳 · 干果经典" tabindex="0">
+              <div class="tpl-poster-frame">
+                <img src="./assets/poster-dates.jpg" alt="丝路暖阳干果经典模板海报" />
+                <div class="tpl-art tpl-art--silk">
+                  <div class="tpl-art__top">
+                    <span class="tpl-art__badge">新疆核心产区</span>
+                    <h3 class="tpl-art__title">和田骏枣 · 日照凝甜</h3>
+                    <p class="tpl-art__sub">皮薄肉厚 · 自然树上风干</p>
+                  </div>
+                  <span class="tpl-art__bottom-mark">丝路暖阳模板</span>
+                </div>
+                <span class="tpl-poster-check">选择此模板</span>
+              </div>
+              <div class="tpl-poster-foot">
+                <div>
+                  <strong>丝路暖阳 · 干果经典</strong>
+                  <small>暖米白 + 陶土衬线 · 产区溯源</small>
+                </div>
+                <span class="tpl-ratio-pill">3:4 竖版</span>
+              </div>
+            </article>
+
+            <!-- Template 2: 天山绿洲 · 鲜果溯源 -->
+            <article class="tpl-poster-card" data-tpl-cat="origin" data-tpl-name="天山绿洲 · 鲜果溯源" tabindex="0">
+              <div class="tpl-poster-frame">
+                <img src="./assets/tpl-oasis-apple.jpg" alt="天山绿洲鲜果溯源模板海报" />
+                <div class="tpl-art tpl-art--oasis">
+                  <div class="tpl-art__top">
+                    <span class="tpl-art__badge">阿克苏冰糖心</span>
+                    <h3 class="tpl-art__title">雪水滋养 · 脆甜多汁</h3>
+                    <p class="tpl-art__sub">霜降后采摘 · 产地冷链直发</p>
+                  </div>
+                  <span class="tpl-art__bottom-mark">天山绿洲模板</span>
+                </div>
+                <span class="tpl-poster-check">选择此模板</span>
+              </div>
+              <div class="tpl-poster-foot">
+                <div>
+                  <strong>天山绿洲 · 鲜果溯源</strong>
+                  <small>深绿洲底 + 哑金标签 · 鲜果主推</small>
+                </div>
+                <span class="tpl-ratio-pill">3:4 竖版</span>
+              </div>
+            </article>
+
+            <!-- Template 3: 黑金礼遇 · 年货臻礼 -->
+            <article class="tpl-poster-card" data-tpl-cat="gift" data-tpl-name="黑金礼遇 · 年货臻礼" tabindex="0">
+              <div class="tpl-poster-frame">
+                <img src="./assets/tpl-gift-walnut.jpg" alt="黑金礼遇年货臻礼模板海报" />
+                <div class="tpl-art tpl-art--gold">
+                  <div class="tpl-art__top">
+                    <span class="tpl-art__badge">高端节庆礼盒</span>
+                    <h3 class="tpl-art__title">纸皮核桃 · 礼敬挚友</h3>
+                    <p class="tpl-art__sub">一捏即开 · 饱满酥香原味</p>
+                  </div>
+                  <span class="tpl-art__bottom-mark">黑金礼遇模板</span>
+                </div>
+                <span class="tpl-poster-check">选择此模板</span>
+              </div>
+              <div class="tpl-poster-foot">
+                <div>
+                  <strong>黑金礼遇 · 年货臻礼</strong>
+                  <small>炭黑石台 + 仪式烫金 · 送礼爆款</small>
+                </div>
+                <span class="tpl-ratio-pill">3:4 竖版</span>
+              </div>
+            </article>
+
+            <!-- Template 4: 吐鲁番清甜 · 种草杂志风 -->
+            <article class="tpl-poster-card" data-tpl-cat="fresh" data-tpl-name="吐鲁番清甜 · 种草杂志风" tabindex="0">
+              <div class="tpl-poster-frame">
+                <img src="./assets/tpl-turpan-grape.jpg" alt="吐鲁番清甜种草杂志模板海报" />
+                <div class="tpl-art tpl-art--fresh">
+                  <div class="tpl-art__top">
+                    <span class="tpl-art__badge">吐鲁番自然荫干</span>
+                    <h3 class="tpl-art__title">翡翠无核 · 晨光清甜</h3>
+                    <p class="tpl-art__sub">颗粒晶莹 · 小红书清新种草风</p>
+                  </div>
+                  <span class="tpl-art__bottom-mark">清新种草模板</span>
+                </div>
+                <span class="tpl-poster-check">选择此模板</span>
+              </div>
+              <div class="tpl-poster-foot">
+                <div>
+                  <strong>吐鲁番清甜 · 种草杂志风</strong>
+                  <small>晨光奶油底 + 轻盈留白 · 种草封面</small>
+                </div>
+                <span class="tpl-ratio-pill">3:4 竖版</span>
+              </div>
+            </article>
+
+            <!-- Template 5: 阳光杏干 · 极简大字报 -->
+            <article class="tpl-poster-card" data-tpl-cat="bigtype" data-tpl-name="阳光杏干 · 极简大字报" tabindex="0">
+              <div class="tpl-poster-frame">
+                <img src="./assets/tpl-apricot-honey.jpg" alt="阳光杏干极简大字报模板海报" />
+                <div class="tpl-art tpl-art--bigtype">
+                  <div class="tpl-art__top">
+                    <span class="tpl-art__badge">当季原味好果</span>
+                    <h3 class="tpl-art__title">自然吊干杏</h3>
+                    <p class="tpl-art__sub">无额外添糖 · 软糯酸甜果香</p>
+                  </div>
+                  <span class="tpl-art__bottom-mark">极简大字报模板</span>
+                </div>
+                <span class="tpl-poster-check">选择此模板</span>
+              </div>
+              <div class="tpl-poster-foot">
+                <div>
+                  <strong>阳光杏干 · 极简大字报</strong>
+                  <small>纯白展台 + 粗体大字 · 高点击主图</small>
+                </div>
+                <span class="tpl-ratio-pill">3:4 竖版</span>
+              </div>
+            </article>
+
+            <!-- Template 6: 天山晨光 · 产地故事大片 -->
+            <article class="tpl-poster-card" data-tpl-cat="bigtype" data-tpl-name="天山晨光 · 产地故事大片" tabindex="0">
+              <div class="tpl-poster-frame">
+                <img src="./assets/video-oasis.jpg" alt="天山晨光产地故事大片模板海报" />
+                <div class="tpl-art tpl-art--cinema">
+                  <div class="tpl-art__top">
+                    <span class="tpl-art__badge">北纬 37° · 产地实景</span>
+                    <h3 class="tpl-art__title">来自天山脚下的丰收</h3>
+                    <p class="tpl-art__sub">自然慢熟 · 每一口都是阳光味道</p>
+                  </div>
+                  <span class="tpl-art__bottom-mark">产地大片模板</span>
+                </div>
+                <span class="tpl-poster-check">选择此模板</span>
+              </div>
+              <div class="tpl-poster-foot">
+                <div>
+                  <strong>天山晨光 · 产地故事大片</strong>
+                  <small>实景氛围 + 电影感白字 · 品牌海报</small>
+                </div>
+                <span class="tpl-ratio-pill">3:4 竖版</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Clean Bottom Action Bar -->
+          <div class="gallery-bottom-bar">
+            <div class="selected-tpl-summary">
+              <span id="selectedTplPrefix" data-i18n="p2.autoPrefix">生成模式：</span>
+              <strong id="selectedTplName" data-i18n="p2.autoModeValue">未选模板 · AI 自动匹配最佳构图</strong>
+              <button class="text-action" id="clearTplBtn" type="button" hidden data-i18n="p2.clearTpl">取消选择</button>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn--outline" href="./video.html" data-i18n="p2.goVideoBtn">前往三语视频工坊 →</a>
+              <button class="btn btn--primary" id="uiUseTemplateBtn" type="button" data-i18n="p2.autoGenBtn">AI 自动生成最佳海报（2 积分）</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong class="site-footer__brand" data-i18n="poster.footerBrand"></strong>
+        <p class="site-footer__desc" data-i18n="poster.footerDesc"></p>
+      </div>
+      <div class="site-footer__meta">
+        <a href="./index.html" data-i18n="nav.home"></a>
+        <span>·</span>
+        <a href="./video.html" data-i18n="nav.video"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./i18n.js"></script>
+  <script src="./shared.js"></script>
+  <script>
+    // Lightweight UI-only preview interactions (no heavy backend logic yet)
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Clean local image preview inside upload window
+      const uploadWindow = document.getElementById("uploadWindow");
+      const fileInput = document.getElementById("merchantImgInput");
+      const previewImg = document.getElementById("uploadPreviewImg");
+      const replaceBadge = document.getElementById("replaceImgBadge");
+
+      uploadWindow.addEventListener("click", () => fileInput.click());
+      uploadWindow.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        previewImg.src = url;
+        previewImg.hidden = false;
+        replaceBadge.hidden = false;
+        document.getElementById("uploadIcon").hidden = true;
+        document.getElementById("uploadTitleText").hidden = true;
+        document.getElementById("uploadSubText").hidden = true;
+      });
+
+      // 2. Copy language pill preview in Stage 1 -> updates Stage 2 display cleanly
+      const copyTag = document.getElementById("aiCopyTag");
+      const copyTitle = document.getElementById("aiCopyTitle");
+      const copySub = document.getElementById("aiCopySub");
+
+      function setSampleCopyLang(lang) {
+        const isRtl = lang !== "zh";
+        document.querySelectorAll("[data-copy-lang]").forEach((b) =>
+          b.classList.toggle("is-active", b.dataset.copyLang === lang)
+        );
+        const c = window.JG.PRESET_PRODUCTS.dates.copy[lang] || window.JG.PRESET_PRODUCTS.dates.copy.zh;
+        [copyTag, copyTitle, copySub].forEach((el) => el.setAttribute("dir", isRtl ? "rtl" : "ltr"));
+        copyTag.value = c.tag;
+        copyTitle.value = c.title;
+        copySub.value = c.sub;
+      }
+
+      document.querySelectorAll("[data-copy-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => setSampleCopyLang(btn.dataset.copyLang));
+      });
+
+      document.addEventListener("jg:langchange", (e) => setSampleCopyLang(e.detail.lang));
+      setSampleCopyLang(window.JG.account.uiLang || "zh");
+
+      document.getElementById("uiGenCopyBtn").addEventListener("click", () => {
+        document.getElementById("stage2Heading").scrollIntoView({ behavior: "smooth", block: "center" });
+        window.JG.showToast("UI 演示：已滚动至第二步「大模型生成文案」");
+      });
+
+      document.getElementById("uiRegenCopyBtn").addEventListener("click", () => {
+        window.JG.showToast("UI 演示：后续接入大模型接口后将重新生成文案");
+      });
+
+      // 3. Optional template category filter & toggleable selection (default: none selected -> AI auto best)
+      const catBtns = document.querySelectorAll("[data-cat]");
+      const cards = document.querySelectorAll(".tpl-poster-card");
+      const selectedTplPrefix = document.getElementById("selectedTplPrefix");
+      const selectedTplName = document.getElementById("selectedTplName");
+      const clearTplBtn = document.getElementById("clearTplBtn");
+      const useTplBtn = document.getElementById("uiUseTemplateBtn");
+      let activeTemplateName = null;
+
+      function renderTemplateSelection() {
+        cards.forEach((c) => {
+          const isSelected = activeTemplateName && c.dataset.tplName === activeTemplateName;
+          c.classList.toggle("is-selected", Boolean(isSelected));
+          const badge = c.querySelector(".tpl-poster-check");
+          if (badge) badge.textContent = isSelected ? "✓ 已选中" : "选择此模板";
+        });
+
+        if (activeTemplateName) {
+          selectedTplPrefix.textContent = window.JG.t("p2.selectedPrefix");
+          selectedTplName.textContent = activeTemplateName;
+          clearTplBtn.hidden = false;
+          useTplBtn.textContent = window.JG.t("p2.useTplBtn");
+        } else {
+          selectedTplPrefix.textContent = window.JG.t("p2.autoPrefix");
+          selectedTplName.textContent = window.JG.t("p2.autoModeValue");
+          clearTplBtn.hidden = true;
+          useTplBtn.textContent = window.JG.t("p2.autoGenBtn");
+        }
+      }
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.cat;
+          catBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          cards.forEach((card) => {
+            card.hidden = cat !== "all" && card.dataset.tplCat !== cat;
+          });
+        });
+      });
+
+      cards.forEach((card) => {
+        const toggleCard = () => {
+          activeTemplateName = activeTemplateName === card.dataset.tplName ? null : card.dataset.tplName;
+          renderTemplateSelection();
+        };
+        card.addEventListener("click", toggleCard);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleCard();
+          }
+        });
+      });
+
+      clearTplBtn.addEventListener("click", () => {
+        activeTemplateName = null;
+        renderTemplateSelection();
+      });
+
+      document.addEventListener("jg:langchange", renderTemplateSelection);
+      renderTemplateSelection();
+
+      useTplBtn.addEventListener("click", () => {
+        if (activeTemplateName) {
+          window.JG.showToast(`UI 演示：按已选模板「${activeTemplateName}」生成海报`);
+        } else {
+          window.JG.showToast("UI 演示：未选模板，将由大模型自动匹配并生成最佳海报");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

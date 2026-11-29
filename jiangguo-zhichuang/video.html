@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 三语宣传视频工坊 · 疆果智创</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="page-cinema">
+  <!-- Shared Top Navigation (Runway Darkroom Mode + Far-Right Language Dropdown) -->
+  <header class="top-nav">
+    <div class="container top-nav__inner">
+      <a class="brand" href="./index.html" aria-label="返回疆果智创首页">
+        <span class="brand__mark" aria-hidden="true">
+          <img class="brand__logo-img" src="./assets/logo.svg" width="38" height="38" alt="" />
+        </span>
+        <span class="brand__text">
+          <strong data-i18n="brand.name">疆果智创</strong>
+          <small data-i18n="brand.sub">AI 三语电商内容引擎</small>
+        </span>
+      </a>
+
+      <nav class="top-nav__links" aria-label="主导航">
+        <a href="./index.html" data-i18n="nav.home">平台首页</a>
+        <a href="./poster.html" data-i18n="nav.poster">AI 海报工坊</a>
+        <a href="./video.html" class="is-current" data-i18n="nav.video">三语视频工坊</a>
+        <a href="./pricing.html" data-i18n="nav.pricing">会员与积分</a>
+      </nav>
+
+      <div class="top-nav__actions">
+        <button class="credit-pill" id="openLedgerBtn" type="button">
+          <span class="credit-pill__dot" aria-hidden="true"></span>
+          <span id="navCreditText">未登录 · 赠 20 积分</span>
+        </button>
+        <button class="btn btn--primary btn--sm" id="navLoginBtn" type="button">登录领 20 积分</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Spacious 3-Stage Video Creation Flow (Mirrors Poster Studio UI in Dark Cinema Palette) -->
+  <main class="workspace-page">
+    <div class="container">
+      <div class="poster-flow">
+        <!-- Page Title & Clean Step Indicator -->
+        <div class="flow-header">
+          <div>
+            <span class="section-eyebrow section-eyebrow--gold" data-i18n="v2.eyebrow">AI 三语宣传视频工坊</span>
+            <h1 class="section-title section-title--dark" data-i18n="v2.title">上传商品图、审阅分镜剧本、挑选视频模板，三步出大片</h1>
+            <p class="section-subtitle" data-i18n="v2.sub">与海报工坊一致的舒展三步流程：上传商品与描述 → 大模型生成三语分镜剧本 → 可选视频风格模板一键合成。</p>
+          </div>
+
+          <div class="flow-stepper" aria-label="三步流程">
+            <span class="flow-stepper__item"><span class="flow-stepper__dot">1</span><span data-i18n="v2.step1Chip">上传与描述</span></span>
+            <span class="flow-stepper__sep">/</span>
+            <span class="flow-stepper__item"><span class="flow-stepper__dot">2</span><span data-i18n="v2.step2Chip">AI 分镜剧本</span></span>
+            <span class="flow-stepper__sep">/</span>
+            <span class="flow-stepper__item"><span class="flow-stepper__dot">3</span><span data-i18n="v2.step3Chip">选视频模板</span></span>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             STAGE 1: 商家上传商品图片窗口 + 商家描述窗口
+             ================================================================ -->
+        <section class="flow-stage" aria-labelledby="vStage1Heading">
+          <div class="flow-stage__head">
+            <div class="flow-stage__title-wrap">
+              <span class="flow-stage__num">01</span>
+              <div>
+                <h2 id="vStage1Heading" data-i18n="v2.s1Title">上传商品图片与填写描述</h2>
+                <p data-i18n="v2.s1Sub">支持上传单张或多张商品实拍图，也可直接承接海报工坊商品图</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage1-grid">
+            <!-- Left: Merchant Product Image Upload Window -->
+            <div class="upload-window" id="vUploadWindow" role="button" tabindex="0" aria-label="上传商品实拍图">
+              <input type="file" id="vMerchantImgInput" accept="image/jpeg,image/png,image/webp" multiple hidden />
+              <img class="upload-window__preview-img" id="vUploadPreviewImg" hidden alt="已上传商品实拍图预览" />
+              <span class="upload-window__replace-badge" id="vReplaceImgBadge" hidden data-i18n="v2.replaceImg">更换商品图</span>
+
+              <div class="upload-window__icon" id="vUploadIcon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 16V8M12 8L8.5 11.5M12 8L15.5 11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                  <rect x="3" y="4" width="18" height="16" rx="4" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+              </div>
+              <strong id="vUploadTitleText" data-i18n="v2.uploadTitle">点击或拖拽上传商品实拍图</strong>
+              <span id="vUploadSubText" data-i18n="v2.uploadSub">支持 JPG / PNG / WebP · 多角度实拍图可让镜头更连贯</span>
+            </div>
+
+            <!-- Right: Merchant Description Window -->
+            <div class="desc-window">
+              <div>
+                <div class="field-label-row">
+                  <label class="field-label" for="vMerchantDescTextarea" data-i18n="v2.descLabel">商家商品与视频需求描述（选填）</label>
+                  <span class="field-hint" data-i18n="v2.descHint">可写卖点、产区故事或偏好的画面节奏</span>
+                </div>
+                <textarea
+                  id="vMerchantDescTextarea"
+                  class="desc-window__textarea"
+                  data-i18n-placeholder="v2.descPlaceholder"
+                  placeholder="例如：新疆和田骏枣礼盒，想突出天山日照与自然风干工艺，适合抖音/小红书 15 秒竖屏带货…"
+                ></textarea>
+              </div>
+
+              <div class="desc-window__footer">
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="field-hint" data-i18n="v2.langLabel">配音与字幕：</span>
+                  <div class="lang-switch lang-switch--compact" role="tablist">
+                    <button class="lang-switch__btn is-active" type="button" data-script-lang="zh">汉语</button>
+                    <button class="lang-switch__btn" type="button" data-script-lang="ug">ئۇيغۇرچە</button>
+                    <button class="lang-switch__btn" type="button" data-script-lang="kk">قازاقشا</button>
+                  </div>
+                </div>
+                <button class="btn btn--primary" id="uiGenScriptBtn" type="button" data-i18n="v2.genScriptBtn">AI 生成三语分镜剧本</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STAGE 2: 大模型生成三语分镜剧本展示窗口
+             ================================================================ -->
+        <section class="flow-stage" aria-labelledby="vStage2Heading">
+          <div class="flow-stage__head">
+            <div class="flow-stage__title-wrap">
+              <span class="flow-stage__num">02</span>
+              <div>
+                <h2 id="vStage2Heading" data-i18n="v2.s2Title">大模型生成三语分镜剧本</h2>
+                <p data-i18n="v2.s2Sub">自动生成 15 秒 4 镜带货台词，支持直接阅读或在线微调</p>
+              </div>
+            </div>
+            <span class="copy-audit-pill" data-i18n="v2.auditPill">✓ 后台大模型自动合规审核</span>
+          </div>
+
+          <div class="copy-output-card">
+            <div class="copy-output-card__top">
+              <span class="cinema-hint" id="vVoiceBadge">Azure Speech TTS · zh-CN 汉语自然音色 · 15s（4 镜）</span>
+              <button class="text-action" id="uiRegenScriptBtn" type="button" data-i18n="v2.regenScript">重新生成剧本</button>
+            </div>
+
+            <div class="storyboard-grid">
+              <div class="shot-card">
+                <div class="shot-card__meta"><span data-i18n="video.shot1">镜 01 · 开场钩子</span><em>00:00–00:03</em></div>
+                <p class="shot-card__visual" data-i18n="video.shot1Vis">天山雪峰日出延时，晨光洒过新疆绿洲果园</p>
+                <input class="cinema-input" type="text" data-vshot="0" value="北纬 37 度的清晨，阳光刚照亮天山脚下的红枣林。" />
+              </div>
+              <div class="shot-card">
+                <div class="shot-card__meta"><span data-i18n="video.shot2">镜 02 · 产区溯源</span><em>00:03–00:07</em></div>
+                <p class="shot-card__visual" data-i18n="video.shot2Vis">果农自然采摘侧影，满筐成熟当季鲜果特写</p>
+                <input class="cinema-input" type="text" data-vshot="1" value="自然树上风干，每一颗都留住足足 2800 小时的日照甘甜。" />
+              </div>
+              <div class="shot-card">
+                <div class="shot-card__meta"><span data-i18n="video.shot3">镜 03 · 卖点微距</span><em>00:07–00:12</em></div>
+                <p class="shot-card__visual" data-i18n="video.shot3Vis">商品微距特写，饱满果肉质感与自然光泽</p>
+                <input class="cinema-input" type="text" data-vshot="2" value="皮薄肉厚、入口绵甜，无多余添加，保留原果清香。" />
+              </div>
+              <div class="shot-card">
+                <div class="shot-card__meta"><span data-i18n="video.shot4">镜 04 · 转化引导</span><em>00:12–00:15</em></div>
+                <p class="shot-card__visual" data-i18n="video.shot4Vis">商品包装定版展示 + 显式「AI 合成」合规尾标</p>
+                <input class="cinema-input" type="text" data-vshot="3" value="新疆产地鲜采直发，点击下方立即品尝当季好果。" />
+              </div>
+            </div>
+
+            <div class="copy-meta-row">
+              <span data-i18n="v2.scriptMeta">配音引擎：Azure Speech TTS（原生支持汉 / 维 / 哈自然口播）· 默认采用产区空镜与商品微距，规避真人口型穿帮。</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STAGE 3: 精选视频风格模板画廊（选填 · 不选即 AI 自动生成最佳宣传片）
+             ================================================================ -->
+        <section class="flow-stage" aria-labelledby="vStage3Heading">
+          <div class="flow-stage__head">
+            <div class="flow-stage__title-wrap">
+              <span class="flow-stage__num">03</span>
+              <div>
+                <h2 id="vStage3Heading" data-i18n="v2.s3Title">精选视频风格模板（选填）</h2>
+                <p data-i18n="v2.s3Sub">点击喜欢的视频画风可套用同款节奏与运镜；不选择模板时，大模型将根据商品自动生成最佳三语宣传片</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="gallery-toolbar">
+            <div class="gallery-cats" role="tablist" aria-label="视频模板分类">
+              <button class="gallery-cat-btn is-active" type="button" data-vcat="all" data-i18n="v2.catAll">精选全部</button>
+              <button class="gallery-cat-btn" type="button" data-vcat="origin" data-i18n="v2.catOrigin">产区写实</button>
+              <button class="gallery-cat-btn" type="button" data-vcat="macro" data-i18n="v2.catMacro">商品微距</button>
+              <button class="gallery-cat-btn" type="button" data-vcat="anime" data-i18n="v2.catAnime">国风动漫</button>
+              <button class="gallery-cat-btn" type="button" data-vcat="cartoon" data-i18n="v2.catCartoon">轻快卡通</button>
+            </div>
+          </div>
+
+          <!-- 6 Pre-designed Vertical Video Style Template Cards (Default: None Selected) -->
+          <div class="template-gallery" id="videoTemplateGallery">
+            <!-- Video Template 1: 天山晨光 · 产区溯源大片 -->
+            <article class="tpl-poster-card" data-vtpl-cat="origin" data-vtpl-name="天山晨光 · 产区溯源大片" tabindex="0">
+              <div class="tpl-poster-frame">
+                <img src="./assets/video-oasis.jpg" alt="天山晨光产区溯源视频模板" />
+                <div class="tpl-art tpl-art--cinema">
+                  <div class="tpl-art__top">
+                    <span class="tpl-art__badge">15s · 产区实景纪录</span>
+                    <h3 class="tpl-art__title">天山脚下的丰收</h3>
+                    <p class="tpl-art__sub">日出空镜 + 画外音三语口播</p>
+                  </div>
+                  <span class="tpl-art__bottom-mark">产区写实模板</span>
+                </div>
+                <span class="tpl-video-play" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><polygon points="6,4 16,10 6,16" /></svg>
+                </span>
+                <span class="tpl-poster-check">选择此模板</span>
+              </div>
+              <div class="tpl-poster-foot">
+                <div>
+                  <strong>天山晨光 · 产区溯源大片</strong>
+                  <small>宽阔产区空镜 + 慢推运镜 · 信任感强</small>
+                </div>
+                <span class="tpl-ratio-pill">9:16 · 15s</span>
+              </div>
+            </article>
+
+            <!-- Video Template 2: 丝路暖阳 · 干果微距特写 -->
+            <article class="tpl-poster-card" data-vtpl-cat="macro" data-vtpl-name="丝路暖阳 · 干果微距特写" tabindex="0">
+              <div class="tpl-poster-frame">
+                <img src="./assets/poster-dates.jpg" alt="丝路暖阳干果微距视频模板" />
+                <div class="tpl-art tpl-art--silk">
+                  <div class="tpl-art__top">
+                    <span class="tpl-art__badge">15s · 暖阳微距</span>
+                    <h3 class="tpl-art__title">日照凝甜 · 果肉特写</h3>
+                    <p class="tpl-art__sub">拉近慢放 + 字幕节奏卡点</p>
+                  </div>
+                  <span class="tpl-art__bottom-mark">商品微距模板</span>
+                </div>
+                <span class="tpl-video-play" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><polygon points="6,4 16,10 6,16" /></svg>
+                </span>
+                <span class="tpl-poster-check">选择此模板</span>
+              </div>
+              <div class="tpl-poster-foot">
+                <div>
+                  <strong>丝路暖阳 · 干果微距特写</strong>
+                  <small>突出红枣/核桃饱满质感 · 高转化带货</small>
+                </div>
+                <span class="tpl-ratio-pill">9:16 · 15s</span>
+              </div>
+            </article>
+
+            <!-- Video Template 3: 黑金礼遇 · 质感开箱慢镜 -->
+            <article class="tpl-poster-card" data-vtpl-cat="macro" data-vtpl-name="黑金礼遇 · 质感开箱慢镜" tabindex="0">
+              <div class="tpl-poster-frame">
+                <img src="./assets/tpl-gift-walnut.jpg" alt="黑金礼遇质感开箱视频模板" />
+                <div class="tpl-art tpl-art--gold">
+                  <div class="tpl-art__top">
+                    <span class="tpl-art__badge">15s · 高端礼盒</span>
+                    <h3 class="tpl-art__title">臻礼启封 · 鎏金光影</h3>
+                    <p class="tpl-art__sub">暗调棚拍环绕运镜 · 节庆送礼</p>
+                  </div>
+                  <span class="tpl-art__bottom-mark">高端质感模板</span>
+                </div>
+                <span class="tpl-video-play" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><polygon points="6,4 16,10 6,16" /></svg>
+                </span>
+                <span class="tpl-poster-check">选择此模板</span>
+              </div>
+              <div class="tpl-poster-foot">
+                <div>
+                  <strong>黑金礼遇 · 质感开箱慢镜</strong>
+                  <small>礼盒高定光影 + 沉稳旁白 · 节庆爆款</small>
+                </div>
+                <span class="tpl-ratio-pill">9:16 · 15s</span>
+              </div>
+            </article>
+
+            <!-- Video Template 4: 冰糖脆果 · 绿洲清新节奏 -->
+            <article class="tpl-poster-card" data-vtpl-cat="origin" data-vtpl-name="冰糖脆果 · 绿洲清新节奏" tabindex="0">
+              <div class="tpl-poster-frame">
+                <img src="./assets/tpl-oasis-apple.jpg" alt="冰糖脆果绿洲清新视频模板" />
+                <div class="tpl-art tpl-art--oasis">
+                  <div class="tpl-art__top">
+                    <span class="tpl-art__badge">15s · 鲜果水珠特写</span>
+                    <h3 class="tpl-art__title">霜降采摘 · 鲜脆多汁</h3>
+                    <p class="tpl-art__sub">清脆声效 + 绿洲清凉氛围</p>
+                  </div>
+                  <span class="tpl-art__bottom-mark">鲜果溯源模板</span>
+                </div>
+                <span class="tpl-video-play" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><polygon points="6,4 16,10 6,16" /></svg>
+                </span>
+                <span class="tpl-poster-check">选择此模板</span>
+              </div>
+              <div class="tpl-poster-foot">
+                <div>
+                  <strong>冰糖脆果 · 绿洲清新节奏</strong>
+                  <small>鲜果露珠微距 + 明快剪辑 · 应季鲜果</small>
+                </div>
+                <span class="tpl-ratio-pill">9:16 · 15s</span>
+              </div>
+            </article>
+
+            <!-- Video Template 5: 西域绘卷 · 国风动漫种草 -->
+            <article class="tpl-poster-card" data-vtpl-cat="anime" data-vtpl-name="西域绘卷 · 国风动漫种草" tabindex="0">
+              <div class="tpl-poster-frame">
+                <img src="./assets/tpl-video-anime.jpg" alt="西域绘卷国风动漫视频模板" />
+                <div class="tpl-art tpl-art--cinema">
+                  <div class="tpl-art__top">
+                    <span class="tpl-art__badge">15s · 国风动漫</span>
+                    <h3 class="tpl-art__title">光影西域 · 动漫果园</h3>
+                    <p class="tpl-art__sub">唯美二次元光感 + 浪漫故事旁白</p>
+                  </div>
+                  <span class="tpl-art__bottom-mark">国风动漫模板</span>
+                </div>
+                <span class="tpl-video-play" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><polygon points="6,4 16,10 6,16" /></svg>
+                </span>
+                <span class="tpl-poster-check">选择此模板</span>
+              </div>
+              <div class="tpl-poster-foot">
+                <div>
+                  <strong>西域绘卷 · 国风动漫种草</strong>
+                  <small>治愈系动漫光影 · 吸引年轻群体转发</small>
+                </div>
+                <span class="tpl-ratio-pill">9:16 · 15s</span>
+              </div>
+            </article>
+
+            <!-- Video Template 6: 果园萌趣 · 轻快卡通带货 -->
+            <article class="tpl-poster-card" data-vtpl-cat="cartoon" data-vtpl-name="果园萌趣 · 轻快卡通带货" tabindex="0">
+              <div class="tpl-poster-frame">
+                <img src="./assets/tpl-video-cartoon.jpg" alt="果园萌趣轻快卡通视频模板" />
+                <div class="tpl-art tpl-art--cinema">
+                  <div class="tpl-art__top">
+                    <span class="tpl-art__badge">15s · 3D 轻快卡通</span>
+                    <h3 class="tpl-art__title">新疆好果 · 丰收小剧场</h3>
+                    <p class="tpl-art__sub">趣味 3D 动画节奏 + 亲切口播</p>
+                  </div>
+                  <span class="tpl-art__bottom-mark">轻快卡通模板</span>
+                </div>
+                <span class="tpl-video-play" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><polygon points="6,4 16,10 6,16" /></svg>
+                </span>
+                <span class="tpl-poster-check">选择此模板</span>
+              </div>
+              <div class="tpl-poster-foot">
+                <div>
+                  <strong>果园萌趣 · 轻快卡通带货</strong>
+                  <small>3D 卡通丰收场景 · 家庭零食强吸睛</small>
+                </div>
+                <span class="tpl-ratio-pill">9:16 · 15s</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Clean Bottom Action Bar (Default: Unselected -> AI Auto Best) -->
+          <div class="gallery-bottom-bar">
+            <div class="selected-tpl-summary">
+              <span id="vSelectedTplPrefix" data-i18n="v2.autoPrefix">生成模式：</span>
+              <strong id="vSelectedTplName" data-i18n="v2.autoModeValue">未选模板 · AI 自动匹配最佳画风与运镜</strong>
+              <button class="text-action" id="vClearTplBtn" type="button" hidden data-i18n="v2.clearTpl">取消选择</button>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn--cinema-outline" href="./poster.html" data-i18n="v2.backPosterBtn">← 返回 AI 海报工坊</a>
+              <button class="btn btn--primary" id="uiSynthVideoBtn" type="button" data-i18n="v2.autoGenBtn">AI 自动生成最佳宣传片（28 积分）</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong class="site-footer__brand" data-i18n="video.footerBrand"></strong>
+        <p class="site-footer__desc" data-i18n="video.footerDesc"></p>
+      </div>
+      <div class="site-footer__meta">
+        <a href="./poster.html" data-i18n="nav.poster"></a>
+        <span>·</span>
+        <a href="./pricing.html" data-i18n="nav.pricing"></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./i18n.js"></script>
+  <script src="./shared.js"></script>
+  <script>
+    // Lightweight UI-only preview interactions mirroring Poster Studio
+    document.addEventListener("DOMContentLoaded", () => {
+      const VIDEO_SUBTITLES = {
+        zh: [
+          "北纬 37 度的清晨，阳光刚照亮天山脚下的红枣林。",
+          "自然树上风干，每一颗都留住足足 2800 小时的日照甘甜。",
+          "皮薄肉厚、入口绵甜，无多余添加，保留原果清香。",
+          "新疆产地鲜采直发，点击下方立即品尝当季好果。"
+        ],
+        ug: [
+          "تەڭرىتاغ ئېتىكىدىكى تاڭ نۇرى خوتەن چىلانزارلىقىنى يورۇتتى.",
+          "تەبىئىي قۇياش نۇرىدا پىشقان ھەر بىر چىلان تاتلىق ھەم ساپ.",
+          "پوستى نېپىز، ئېتى قېلىن، ھېچقانداق قوشۇلما يوق.",
+          "ئەسلىي ماكانىدىن بىۋاسىتە يەتكۈزۈلىدۇ، ھازىرلا تېتىپ بېقىڭ."
+        ],
+        kk: [
+          "تاڭىرتاۋ بوكتەرىندەگى تاڭعى شۋاق شىلان باعىن نۇرلاندىردى.",
+          "كۇن ساۋلەسىندە تابيعي كەپكەن ءار شىلان ءتاتتى ءارى تازا.",
+          "قابىعى جۇقا، ەتى قالىڭ، ەشقانداي قوسپاسىز تابيعي ءدام.",
+          "شىنجاڭنان تىكەلەي جەتكىزىلەدى، قازىر تاپسىرىس بەرىڭىز."
+        ]
+      };
+
+      // 1. Clean local image preview inside upload window
+      const uploadWindow = document.getElementById("vUploadWindow");
+      const fileInput = document.getElementById("vMerchantImgInput");
+      const previewImg = document.getElementById("vUploadPreviewImg");
+      const replaceBadge = document.getElementById("vReplaceImgBadge");
+
+      uploadWindow.addEventListener("click", () => fileInput.click());
+      uploadWindow.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        previewImg.src = URL.createObjectURL(file);
+        previewImg.hidden = false;
+        replaceBadge.hidden = false;
+        document.getElementById("vUploadIcon").hidden = true;
+        document.getElementById("vUploadTitleText").hidden = true;
+        document.getElementById("vUploadSubText").hidden = true;
+      });
+
+      // 2. Script language switch -> updates Stage 2 storyboard RTL & copy
+      const shotInputs = document.querySelectorAll("[data-vshot]");
+      const voiceBadge = document.getElementById("vVoiceBadge");
+
+      function setScriptLang(lang) {
+        const isRtl = lang !== "zh";
+        document.querySelectorAll("[data-script-lang]").forEach((b) =>
+          b.classList.toggle("is-active", b.dataset.scriptLang === lang)
+        );
+        const lines = VIDEO_SUBTITLES[lang] || VIDEO_SUBTITLES.zh;
+        const voiceNames = {
+          zh: "Azure Speech TTS · zh-CN 汉语自然音色 · 15s（4 镜）",
+          ug: "Azure Speech TTS · ug-CN ئۇيغۇرچە تەبىئىي ئاۋاز · 15s",
+          kk: "Azure Speech TTS · kk-KZ قازاقشا تابيعي دىبىس · 15s"
+        };
+        voiceBadge.textContent = voiceNames[lang] || voiceNames.zh;
+        shotInputs.forEach((inp, i) => {
+          inp.value = lines[i];
+          inp.setAttribute("dir", isRtl ? "rtl" : "ltr");
+        });
+      }
+
+      document.querySelectorAll("[data-script-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => setScriptLang(btn.dataset.scriptLang));
+      });
+
+      document.getElementById("uiGenScriptBtn").addEventListener("click", () => {
+        document.getElementById("vStage2Heading").scrollIntoView({ behavior: "smooth", block: "center" });
+        window.JG.showToast("UI 演示：已滚动至第二步「大模型生成三语分镜剧本」");
+      });
+
+      document.getElementById("uiRegenScriptBtn").addEventListener("click", () => {
+        window.JG.showToast("UI 演示：后续接入大模型接口后将重新生成分镜剧本");
+      });
+
+      // 3. Optional video template filter & toggleable selection (default: none selected -> AI auto best)
+      const catBtns = document.querySelectorAll("[data-vcat]");
+      const cards = document.querySelectorAll("#videoTemplateGallery .tpl-poster-card");
+      const prefixEl = document.getElementById("vSelectedTplPrefix");
+      const nameEl = document.getElementById("vSelectedTplName");
+      const clearBtn = document.getElementById("vClearTplBtn");
+      const synthBtn = document.getElementById("uiSynthVideoBtn");
+      let activeVideoTpl = null;
+
+      function renderVideoTplSelection() {
+        cards.forEach((c) => {
+          const isSelected = activeVideoTpl && c.dataset.vtplName === activeVideoTpl;
+          c.classList.toggle("is-selected", Boolean(isSelected));
+          const badge = c.querySelector(".tpl-poster-check");
+          if (badge) badge.textContent = isSelected ? "✓ 已选中" : "选择此模板";
+        });
+
+        if (activeVideoTpl) {
+          prefixEl.textContent = window.JG.t("v2.selectedPrefix");
+          nameEl.textContent = activeVideoTpl;
+          clearBtn.hidden = false;
+          synthBtn.textContent = window.JG.t("v2.useTplBtn");
+        } else {
+          prefixEl.textContent = window.JG.t("v2.autoPrefix");
+          nameEl.textContent = window.JG.t("v2.autoModeValue");
+          clearBtn.hidden = true;
+          synthBtn.textContent = window.JG.t("v2.autoGenBtn");
+        }
+      }
+
+      catBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.vcat;
+          catBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          cards.forEach((card) => {
+            card.hidden = cat !== "all" && card.dataset.vtplCat !== cat;
+          });
+        });
+      });
+
+      cards.forEach((card) => {
+        const toggleCard = () => {
+          activeVideoTpl = activeVideoTpl === card.dataset.vtplName ? null : card.dataset.vtplName;
+          renderVideoTplSelection();
+        };
+        card.addEventListener("click", toggleCard);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleCard();
+          }
+        });
+      });
+
+      clearBtn.addEventListener("click", () => {
+        activeVideoTpl = null;
+        renderVideoTplSelection();
+      });
+
+      document.addEventListener("jg:langchange", (e) => {
+        setScriptLang(e.detail.lang);
+        renderVideoTplSelection();
+      });
+
+      setScriptLang(window.JG.account.uiLang || "zh");
+      renderVideoTplSelection();
+
+      synthBtn.addEventListener("click", () => {
+        if (activeVideoTpl) {
+          window.JG.showToast(`UI 演示：按已选模板「${activeVideoTpl}」合成三语宣传片`);
+        } else {
+          window.JG.showToast("UI 演示：未选模板，将由大模型自动匹配最佳画风合成宣传片");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
